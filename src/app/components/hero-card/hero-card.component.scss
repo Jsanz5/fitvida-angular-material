@@ -1,0 +1,27 @@
+@use '@angular/material' as mat;
+
+@mixin hero-card-theme($theme) {
+  .hero-card {
+    /* He usado 95, 40, 10 y 50 porque la versión de Angular Material 3 ya no reconoce los números antiguos (500, 700, 900)
+    Con estos valores, los colores serán los mismos pero el código no fallará.*/
+    background-color: mat.get-theme-color($theme, primary, 95);
+
+    border-left: 6px solid mat.get-theme-color($theme, primary, 40);
+
+    padding: 40px;
+    margin: 20px;
+    border-radius: 8px;
+    text-align: center;
+
+    .hero-card-title {
+      color: mat.get-theme-color($theme, primary, 10);
+      font-size: 32px;
+      font-weight: bold;
+    }
+
+    .hero-card-action {
+      background-color: mat.get-theme-color($theme, secondary, 50);
+      color: white;
+    }
+  }
+}
